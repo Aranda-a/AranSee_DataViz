@@ -10,6 +10,7 @@
 | [DELIVERABLES.md](./DELIVERABLES.md) | **Skill 唯一交付物** vs 沙盘展示边界 |
 | [SOP_CONTENT_LOOP.md](./SOP_CONTENT_LOOP.md) | 拆解→修文→追更→可选绘图 brief |
 | [PRODUCT_AXES.md](./PRODUCT_AXES.md) | 三轴定义、信号来源、与视觉层对应 |
+| [SCORING_METHODOLOGY.md](./SCORING_METHODOLOGY.md) | 公开锚点、评论样本区间、重复评分与分差解释 |
 | [PRODUCT_BOUNDARIES.md](./PRODUCT_BOUNDARIES.md) | 产品明确「不做」清单 |
 | [DATA_COMPLIANCE.md](./DATA_COMPLIANCE.md) | 数据、版权与展示案例声明 |
 | [BRAND.md](./BRAND.md) | AranSee 产品身份 + Googo IP 边界（**非**用户内容诊断文案） |

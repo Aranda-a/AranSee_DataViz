@@ -23,8 +23,11 @@
 
 与 `score_content.system.md` 相同字段；多条时输出 JSON **数组**。
 
+每条结果都必须包含 `analysis_meta.scoring`。正式 Agent 评分写
+`score_source: "agent_semantic_v1"`；只读取已有列时写入表格包 `meta.score_source`，不得伪装成重新评分。
+
 ## 约束
 
-- 禁止把实验自变量（压力、序号等）直接当 Z 商业轴  
+- 禁止把实验自变量（压力、序号等）直接当 Y 商业轴
 - 不输出内部原则名与依据链  
 - 代理/推断在 `fusion_notes` 标注（仅 dev 可见）

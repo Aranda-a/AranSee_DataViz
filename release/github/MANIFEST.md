@@ -17,6 +17,7 @@
 | `references/` | 输入示例、映射说明（非内核权重） |
 | `docs/DATA_CONTRACT.md` | JSON 字段契约 |
 | `docs/PRODUCT_AXES.md` | 三轴产品语义 |
+| `docs/SCORING_METHODOLOGY.md` | 公开锚点、样本区间、稳定性与分差解释（不含内部权重） |
 | `docs/PRODUCT_BOUNDARIES.md` | 产品边界 |
 | `docs/DATA_COMPLIANCE.md` | 数据、版权与展示声明 |
 | `docs/DELIVERABLES.md` | **Skill 交付物边界** |
@@ -38,6 +39,7 @@ prompts/
 references/
 docs/DATA_CONTRACT.md
 docs/PRODUCT_AXES.md
+docs/SCORING_METHODOLOGY.md
 docs/BRAND.md
 docs/PRODUCT_BOUNDARIES.md
 docs/DELIVERABLES.md

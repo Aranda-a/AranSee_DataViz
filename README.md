@@ -112,6 +112,17 @@ git clone https://github.com/Aranda-a/AranSee_DataViz.git
 
 字段契约：[`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md)
 
+### 分数怎样解释
+
+公开 Skill 使用版本化量表：评分分项先选择 **0 / 20 / 40 / 60 / 80 / 100** 六档锚点，再按固定规则计算轴分，不直接凭总体印象填写任意个位数分数。
+
+- 真实评论只有 0–2 条时，Z 标记为证据不足；JSON 中的 0 是契约占位，不代表“没有共鸣”。
+- 相同输入的正式校准建议独立评分 5 次并取中位数；五次最大分差超过 10 时，不发布单一正式分。
+- 69 与 74 相差 5 分，只能说明方向变化；如果两次结果区间重叠，不能称为明显提升。
+- 每个结果应记录评分来源、量表版本、模型、评论样本量和重复评分状态。
+
+公开锚点、样本区间和稳定性规则见 [`docs/SCORING_METHODOLOGY.md`](docs/SCORING_METHODOLOGY.md)。内部权重不在用户输出和 README 中公开。
+
 > **公开仓 v1 能力边界：** 安装 Skill 后，你得到的是符合契约的 **`analysis.json`**（三轴分数 + 短洞察 + 下一步）。本页截图与[在线试玩](#在线试玩)中的 **2.5D 场域、策略滑块、策略模拟优先** 来自**预烘焙展示 HTML**，用于理解产品形态；**不会**在你粘贴内容后自动生成可交互沙盘。将你自己的 JSON 渲染为沙盘需完整开发仓（渲染管道未随公开 Skill 发布）。详见 [`release/github/MANIFEST.md`](release/github/MANIFEST.md)。
 
 > **评论抽样说明：** 诊断依据你粘贴的**代表性评论小样本**（建议 8–15 条，尽量含热评、作者回复、追问、玩梗或质疑等类型），**不是**平台全量评论统计。只贴表扬易让 Z 偏高，漏掉质疑易让 X 虚高；换一批样本，分数可能变化。公开展示案例的抽样口径见各案例 `SAMPLING.md`（若仓库含该文件）。
@@ -131,6 +142,7 @@ git clone https://github.com/Aranda-a/AranSee_DataViz.git
 | [`SKILL.md`](SKILL.md) | Skill 协议与三轴说明 |
 | [`docs/BRAND.md`](docs/BRAND.md) | AranSee + Googo |
 | [`docs/PRODUCT_AXES.md`](docs/PRODUCT_AXES.md) | 三轴定义 |
+| [`docs/SCORING_METHODOLOGY.md`](docs/SCORING_METHODOLOGY.md) | 公开评分方法、样本区间与分差解释 |
 | [`release/github/MANIFEST.md`](release/github/MANIFEST.md) | 公开仓范围 |
 
 ---

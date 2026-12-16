@@ -57,10 +57,39 @@
 - 样本构成会影响 **Z 情感**（表扬/玩梗占比）与 **X 结构**（追问、争议是否入样）；换一批样本，三分可能变化
 - Agent 不得在 `insight` 中暗示已分析「全部评论」或「所有粉丝」；若样本明显偏斜，应提醒用户补样或在洞察中点明局限
 
+### 评分来源与校准元数据
+
+新生成的正式结果应包含 `analysis_meta.scoring`：
+
+| 字段 | 示例 | 说明 |
+|---|---|---|
+| `score_source` | `agent_semantic_v1` | 正式 Agent 评分；规则演示使用 `rule_demo_v1`；已有分数重放使用 `mechanical_replay_v1` |
+| `rubric_version` | `aransee-calibration-v1` | 实际采用的量表版本 |
+| `model_id` | `gpt-...` | 实际评分模型；未知写 `unknown` |
+| `sample_size` | `10` | 本次实际读取的真实评论数量 |
+| `sample_mix` | `["praise", "question"]` | 样本包含的评论类型 |
+| `repeat_runs` | `5` | 相同输入的独立评分次数 |
+| `stability` | `stable` | `not_assessed`、`stable`、`review` 或 `unstable` |
+
+所有新生成的 `status=success` 结果都必须包含该字段；禁止只保存分数而不记录来源。历史文件如果没有按当前量表重评，应标记为旧版结果。
+
 ```json
 {
   "status": "success",
-  "analysis_meta": { "title": "...", "vibe_tag": "...", "pending_axes": ["Z"] },
+  "analysis_meta": {
+    "title": "...",
+    "vibe_tag": "...",
+    "pending_axes": ["Z"],
+    "scoring": {
+      "score_source": "agent_semantic_v1",
+      "rubric_version": "aransee-calibration-v1",
+      "model_id": "unknown",
+      "sample_size": 0,
+      "sample_mix": [],
+      "repeat_runs": 1,
+      "stability": "not_assessed"
+    }
+  },
   "coordinates": {
     "X": { "score": 0, "visual": "...", "label": "结构稳定性", "detail": "...", "evidence_status": "ok" },
     "Y": { "score": 0, "visual": "...", "label": "商业转化重力", "detail": "...", "evidence_status": "ok" },

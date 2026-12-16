@@ -42,7 +42,20 @@
 ```json
 {
   "status": "success",
-  "analysis_meta": { "title": "...", "vibe_tag": "...", "pending_axes": [] },
+  "analysis_meta": {
+    "title": "...",
+    "vibe_tag": "...",
+    "pending_axes": [],
+    "scoring": {
+      "score_source": "agent_semantic_v1",
+      "rubric_version": "实际使用的量表版本",
+      "model_id": "实际模型标识；未知则写 unknown",
+      "sample_size": 0,
+      "sample_mix": [],
+      "repeat_runs": 1,
+      "stability": "not_assessed"
+    }
+  },
   "coordinates": {
     "X": {
       "score": 0,
@@ -112,6 +125,8 @@
 
 - **一条帖 → 一个 `analysis.json` 对象**（`coordinates` 一组 X/Y/Z，各轴 0–100）
 - 可评轴分数须有文本依据，禁止随机编造
+- `analysis_meta.scoring` 必须记录评分来源、量表版本、模型标识、评论样本量与重复评分状态
+- 正式评分来源写 `agent_semantic_v1`；不得把规则脚本或已有分数重放标成正式 Agent 分
 - 不要输出内部权重、隐藏评估维度名称
 - 不要将多条帖的分数「平均」或「加总」成一个 XYZ
 - **公开 Skill 仅交付 JSON 给用户**；**不要**调用 `scripts/pipeline.py` 或任何渲染脚本（公开仓不含渲染管道，见 `release/github/MANIFEST.md`）

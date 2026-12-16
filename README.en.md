@@ -112,6 +112,17 @@ Use AranSee to review this commentary: where do structure, commercial, and emoti
 
 Data contract: [`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md)
 
+### How to interpret scores
+
+The public Skill uses a versioned scale. Each scoring item first selects one of six anchors—**0 / 20 / 40 / 60 / 80 / 100**—before the axis score is calculated by fixed rules. Reviewers should not assign arbitrary one-point precision from an overall impression.
+
+- With only 0–2 real comments, Z is marked as insufficient evidence; the JSON value `0` is a contract placeholder, not proof of no resonance.
+- Formal calibration should run the same input 5 independent times and publish the median. If the five-run spread exceeds 10 points, do not publish one definitive score.
+- A change from 69 to 74 is directional only. If the result intervals overlap, it is not a demonstrated improvement.
+- Each result should record its score source, rubric version, model, comment sample size, and repeat-scoring status.
+
+See [`docs/SCORING_METHODOLOGY.md`](docs/SCORING_METHODOLOGY.md) for the public anchors, sample intervals, and stability rules. Internal weights are not exposed in user output or the README.
+
 > **Public repo v1 scope:** After installing the Skill, you get a contract-compliant **`analysis.json`** (tri-axis scores + short insight + next step). Screenshots on this page and the **2.5D field, strategy sliders, and strategy sim priority** in [Try online](#try-online) come from **pre-baked demo HTML** to show product shape; they **will not** auto-generate an interactive sandbox after you paste content. Rendering your own JSON into a sandbox requires the full dev repo (render pipeline not shipped with the public Skill). See [`release/github/MANIFEST.md`](release/github/MANIFEST.md).
 
 > **Comment sampling note:** Diagnosis is based on a **representative comment sample** you paste (roughly 8–15 items; mix hot comments, author replies, questions, memes or criticism if any)—**not** platform-wide comment statistics. Praise-only samples tend to inflate Z; omitting pushback can inflate X; scores may shift if you change the sample. Public demo cases document sampling in each case’s `SAMPLING.md` (when shipped).
@@ -131,6 +142,7 @@ BYOD; demo cases are de-identified samples without recoverable links or real cre
 | [`SKILL.md`](SKILL.md) | Skill protocol & tri-axis |
 | [`docs/BRAND.md`](docs/BRAND.md) | AranSee + Googo |
 | [`docs/PRODUCT_AXES.md`](docs/PRODUCT_AXES.md) | Axis definitions |
+| [`docs/SCORING_METHODOLOGY.md`](docs/SCORING_METHODOLOGY.md) | Public scoring method, sample ranges, and score-difference guidance |
 | [`release/github/MANIFEST.md`](release/github/MANIFEST.md) | Public repo scope |
 
 ---
